@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lambda-cloud-mcp"
+version = "0.1.0"
+description = "MCP server for Lambda Labs Cloud API, the GPU cloud for AI training + inference. 5 tools for AI agents to list running instances, launch GPU instances (env-gated, billable), terminate instances (env-gated, destructive), list available instance types + regions + pricing, and list SSH keys."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ryan Hammer (NoBanks)", email = "nobanksnearby@gmail.com" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "lambda-labs", "gpu-cloud", "ai-infrastructure", "h100", "h200", "ai-agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = ["mcp>=1.0.0", "httpx>=0.27.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "respx>=0.20.0"]
+
+[project.scripts]
+lambda-cloud-mcp = "lambda_cloud_mcp.server:main_sync"
+
+[project.urls]
+Homepage = "https://lambda.ai/"
+Documentation = "https://docs.lambda.ai/public-cloud/cloud-api/"
+Repository = "https://github.com/NoBanks/lambda-cloud-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lambda_cloud_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
